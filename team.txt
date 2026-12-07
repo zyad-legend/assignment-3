@@ -1,0 +1,31 @@
+Cairo University
+Faculty of Computers and Artificial Intelligence
+Academic Year: 2026/2027
+
+Project: FCAI Board Games — Part 1
+Section: S25/S26
+
+TEAM INFORMATION
+
+1. Kareem Ali Ahmed Tammam
+   Student ID: 20251292
+   Email: 20251292@stud.fci-cu.edu.eg
+   Role: Team Leader; Task 1 (framework/UML), main.cpp menu and game launchers, integration, build, and final testing.
+
+2. Seif Hassan Ramadan
+   Student ID: 20250314
+   Email: 20250314@stud.fci-cu.edu.eg
+   Role: Numerical Tic-Tac-Toe implementation and testing.
+
+3. Omar Raafat Abd Elhakam
+   Student ID: 20250427
+   Email: 20250427@stud.fci-cu.edu.eg
+   Role: Memory Tic-Tac-Toe implementation and testing.
+
+4. Zyad Waleed Saber
+   Student ID: 20250266
+   Email: 20250266@stud.fci-cu.edu.eg
+   Role: Private GitHub repository, team access, ZIP package, team.txt, and final report assembly.
+
+Team Leader: Kareem Ali Ahmed Tammam
+Team Leader Phone: 01156437690

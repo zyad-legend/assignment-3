@@ -7,7 +7,6 @@
 FourByFourBoard::FourByFourBoard()
     : bgf::Board<char>(4, 4, ' ')
 {
-    // التوزيع الابتدائي للقطع حسب قواعد اللعبة
     board[0] = { 'O', 'X', 'O', 'X' };
     board[3] = { 'X', 'O', 'X', 'O' };
 }
@@ -30,7 +29,6 @@ bool FourByFourBoard::update_board(const bgf::Move<char>& move)
     if (board[to_x][to_y] != ' ')
         return false;
 
-    // الحركة المسموحة: خطوة واحدة أفقيًا أو رأسيًا فقط
     int dist = std::abs(to_x - from_x) + std::abs(to_y - from_y);
     if (dist != 1)
         return false;
@@ -65,7 +63,6 @@ bool FourByFourBoard::undo_move(const bgf::Move<char>& move)
 
 bool FourByFourBoard::has_three(char symbol) const
 {
-    // أفقي
     for (int r = 0; r < 4; r++)
     {
         for (int c = 0; c <= 1; c++)
@@ -75,7 +72,6 @@ bool FourByFourBoard::has_three(char symbol) const
         }
     }
 
-    // رأسي
     for (int r = 0; r <= 1; r++)
     {
         for (int c = 0; c < 4; c++)
@@ -85,7 +81,6 @@ bool FourByFourBoard::has_three(char symbol) const
         }
     }
 
-    // قطري نازل لليمين
     for (int r = 0; r <= 1; r++)
     {
         for (int c = 0; c <= 1; c++)
@@ -95,7 +90,6 @@ bool FourByFourBoard::has_three(char symbol) const
         }
     }
 
-    // قطري صاعد لليمين
     for (int r = 2; r < 4; r++)
     {
         for (int c = 0; c <= 1; c++)
@@ -115,7 +109,6 @@ bool FourByFourBoard::is_win(const bgf::Player<char>& player) const
 
 bool FourByFourBoard::is_draw(const bgf::Player<char>& player) const
 {
-    // حد أقصى 60 نقلة لتفادي الدوران اللانهائي في اللعب العشوائي
     return n_moves >= 60 && !has_three('X') && !has_three('O');
 }
 
@@ -149,7 +142,7 @@ std::vector<bgf::Move<char>> FourByFourBoard::get_valid_moves(char symbol) const
     return moves;
 }
 
-// ==================== Smart AI ====================
+// ==================== Smart AI ==================== //
 
 FourByFourSmartPlayer::FourByFourSmartPlayer(std::string name, char symbol)
     : bgf::Player<char>(name, symbol, bgf::PlayerType::AI)
@@ -162,7 +155,6 @@ int FourByFourSmartPlayer::evaluate_board(const FourByFourBoard& board,
     int score = 0;
     const auto& m = board.get_board_matrix();
 
-    // تفضيل السيطرة على المربعات الأربعة الوسطى
     for (int r = 1; r <= 2; r++)
     {
         for (int c = 1; c <= 2; c++)
@@ -259,7 +251,7 @@ std::optional<bgf::Move<char>> FourByFourSmartPlayer::choose_move()
     return best_move;
 }
 
-// ==================== UI ====================
+// ==================== UI ==================== //
 
 FourByFourUI::FourByFourUI()
     : bgf::ConsoleUI<char>(3)

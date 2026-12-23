@@ -6,7 +6,6 @@
 PyramidBoard::PyramidBoard()
     : bgf::Board<char>(3, 5, '#')
 {
-    // تهيئة الخانات التسع المتاحة داخل شكل الهرم
     board[0][2] = ' ';
 
     board[1][1] = ' ';
@@ -25,7 +24,7 @@ bool PyramidBoard::update_board(const bgf::Move<char>& move)
 
     if (!in_bounds(x, y))
         return false;
-    if (board[x][y] != ' ') // يرفض الخانات المحجوزة والخانات خارج الهرم '#'
+    if (board[x][y] != ' ') 
         return false;
     if (symbol != 'X' && symbol != 'O')
         return false;
@@ -50,21 +49,17 @@ bool PyramidBoard::undo_move(const bgf::Move<char>& move)
 
 bool PyramidBoard::has_three(char symbol) const
 {
-    // الخط الرأسي الأوسط
     if (board[0][2] == symbol && board[1][2] == symbol && board[2][2] == symbol)
         return true;
 
-    // القطران
     if (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol)
         return true;
     if (board[0][2] == symbol && board[1][3] == symbol && board[2][4] == symbol)
         return true;
 
-    // الصف الأوسط (1)
     if (board[1][1] == symbol && board[1][2] == symbol && board[1][3] == symbol)
         return true;
 
-    // الصف السفلي (2) - 3 احتمالات أفقية
     for (int c = 0; c <= 2; c++)
     {
         if (board[2][c] == symbol && board[2][c + 1] == symbol && board[2][c + 2] == symbol)
@@ -104,7 +99,7 @@ std::vector<bgf::Move<char>> PyramidBoard::get_valid_moves(char symbol) const
     return moves;
 }
 
-// ==================== Smart AI ====================
+// ==================== Smart AI ==================== //
 
 PyramidSmartPlayer::PyramidSmartPlayer(std::string name, char symbol)
     : bgf::Player<char>(name, symbol, bgf::PlayerType::AI)
@@ -193,7 +188,7 @@ std::optional<bgf::Move<char>> PyramidSmartPlayer::choose_move()
     return best_move;
 }
 
-// ==================== UI ====================
+// ==================== UI ==================== //
 
 PyramidUI::PyramidUI()
     : bgf::ConsoleUI<char>(3)
